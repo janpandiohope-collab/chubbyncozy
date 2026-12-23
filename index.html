@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chubby&amp;Cozy Cattery</title>
+<meta name="claude:search" content="Website for Chubby&amp;Cozy, a CFA and WCF award-winning Ragdoll cattery. Visitors open a palace door and scroll through a 3D gallery where the King and Queen cats hang as oil portraits over a mirrored floor. Below are the show titles, results, Ragdoll advice and a kitten enquiry writer. Burgundy and gold. Also: virtual cat museum, breeder site.">
+<meta name="description" content="Chubby&amp;Cozy is a CFA and WCF award-winning Ragdoll cattery, home of World Champion Kozoro and National Winner Yamil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#260a20;--ink:#ffeceb;--card:#48193f;--line:#a8794f;--blue:#f3c978;--onblue:#2a0d1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+section.band{background:var(--bg);padding-block:clamp(64px,9vw,130px)}section.wine{background:#43102a}section.pink{background:#f8eedd;color:#3a0f20}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+header{position:absolute;inset:0 0 auto;z-index:5;padding:14px max(5vw,16px)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between}
+.logo{font-size:24px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+#gallery{position:relative;background:radial-gradient(circle at 50% 40%,#6b1b3a,#1a0610 75%)}#gallery.ready{height:900vh}
+.view{position:sticky;top:0;height:100vh;min-height:520px;overflow:hidden}
+@supports(height:100svh){.view{height:100svh}}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{background:linear-gradient(#14050de0,#14050d90 60%,transparent)}
+.intro-door{position:absolute;inset:0;text-align:center;background:radial-gradient(ellipse at 50% 45%,#14050d40 20%,#14050dc0 90%)}
+.name{position:absolute;inset:max(92px,17%) 16px auto;text-shadow:0 2px 28px #14050d}
+.name p{margin:0 auto 10px;font-size:clamp(17px,2vw,22px);font-weight:600;color:var(--blue)}
+h1{font-size:clamp(54px,12vw,168px);line-height:.95}
+#enter{position:absolute;left:50%;top:56%;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;border:1.5px solid #fff3dc;background:#14050d66;color:#fff3dc;font:400 30px/1 Italiana,Georgia,serif;cursor:pointer;transition:background .25s,color .25s}#enter:hover{background:#f3c978;color:#2a0d1c}
+#gallery:not(.ready) :is(#enter,.walk,.note3){display:none}
+.crest{position:absolute;bottom:6%;margin:0;padding:0;list-style:none;font-weight:600;font-size:17px;line-height:1.5;text-shadow:0 1px 10px #14050d,0 0 3px #14050d}
+.crest.l{left:max(5vw,16px);text-align:left}.crest.r{right:max(5vw,16px);text-align:right}.crest b{display:block;font:400 44px/1.1 Italiana,Georgia,serif;color:var(--blue)}
+.note3{position:absolute;top:50%;transform:translateY(-50%);width:min(36vw,440px);opacity:0;visibility:hidden}
+.note3.l{left:max(6vw,16px)}.note3.r{right:max(6vw,16px)}
+.note3 h2{font-size:clamp(52px,7vw,96px);line-height:1}.note3 .reg{margin:8px 0 18px;font-size:18px}
+.note3 ul{list-style:none;margin:0;padding:0}.note3 li{padding:11px 0;border-top:1px solid var(--line);font-weight:600;color:var(--blue);font-size:18px}.note3 li span{display:block;color:var(--ink);font-weight:400;font-size:15px}
+.note3.end{left:50%;top:auto;bottom:84px;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));text-align:center}.note3.end h2{font-size:clamp(38px,5.4vw,68px);text-shadow:0 2px 20px #14050d}.note3.end p{margin:10px auto 18px}
+.ghost{display:inline-block;padding:13px 24px;margin:4px;border:1.5px solid currentColor;border-radius:99px;font-weight:800;text-decoration:none}.ghost:hover{background:#fff3dc;color:#2a0d1c}
+.walk{position:absolute;inset:auto max(5vw,16px) 18px;display:flex;justify-content:flex-end;gap:12px;opacity:0;visibility:hidden;transition:opacity .4s}.inside .walk{opacity:1;visibility:visible}
+.walk>*{min-height:44px;padding:9px 20px;border:1px solid #fff3dc80;border-radius:99px;background:#14050db0;color:#fff3dc;font:600 16px "Nunito Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}.walk>:hover{background:#fff3dc;color:#2a0d1c}
+.hall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,80px)}
+.hall h3{font-size:clamp(44px,7vw,80px);color:var(--blue)}.hall .of{padding-bottom:18px;border-bottom:2px solid var(--blue)}
+.hall ul{list-style:none;margin:0;padding:0}.hall li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.hall h4{font:400 clamp(24px,2.6vw,32px)/1.1 Italiana,Georgia,serif;margin:0 0 4px}.hall svg{width:76px;display:block}
+.intro{font-size:clamp(20px,2.4vw,26px);line-height:1.4}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--blue);color:var(--onblue);font:800 17px "Nunito Sans",system-ui,sans-serif;padding:14px 24px;border-radius:99px;text-decoration:none;justify-self:start}
+.btn:hover{filter:brightness(1.1)}
+.top{display:grid;gap:12px;margin-bottom:32px}
+.court{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:40px}.court>section>h3{font-size:30px;color:var(--blue);padding-bottom:10px;margin-bottom:20px;border-bottom:2px solid var(--line)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.cats img{width:100%;aspect-ratio:149/224;object-fit:cover;border-radius:99px 99px 20px 20px;background:#7a2652}
+#queens{grid-template-columns:repeat(3,minmax(0,1fr))}.cats h4{font:400 22px/1.08 Italiana,Georgia,serif;margin:14px 0 4px}.cats p{font-size:15px;line-height:1.45}
+.show{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.show figure{margin:0}.show figure img{width:200px;height:200px;object-fit:cover;border-radius:50%}
+figcaption{margin-top:12px;font-size:15px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 32px}
+.big dt{font:400 clamp(26px,4vw,40px)/1.1 Italiana,system-ui,sans-serif;color:var(--blue)}.big dd{margin:4px 0 0;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.steps li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps b{font-weight:800}.pips{display:flex;gap:6px}.pips i{width:20px;height:20px;border-radius:50%;background:var(--blue)}
+.steps span{font-size:15px;text-align:end}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.life h3{margin-bottom:6px}
+.ask{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+form{display:grid;gap:18px}label{display:grid;gap:6px;font-weight:600}
+input:not([type=checkbox]),select,textarea{font:16px "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-height:46px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:4px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}.ck input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.note{background:var(--card);border-radius:20px;padding:24px;display:grid;gap:16px;align-content:start;align-self:start}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}
+#status{min-height:1.5em;font-weight:600}
+footer{padding:28px max(5vw,16px);background:#1d081e}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center}
+@media(max-width:900px){.court{gap:24px}.cats{gap:14px}}
+@media(max-width:640px){.crest{font-size:15px;line-height:1.4;bottom:4%}.crest b{font-size:34px}.note3,.note3.l,.note3.r{inset:auto 16px 76px;width:auto;transform:none}.note3 h2{font-size:46px}.note3 .reg{margin:2px 0 8px;font-size:15px}.note3 li{padding:6px 0;font-size:16px}.note3 li span{font-size:14px}.note3.end{bottom:80px}#enter{width:112px;height:112px;font-size:26px}.hall{grid-template-columns:minmax(0,1fr)}.show,.ask,.life{grid-template-columns:minmax(0,1fr)}
+.court{grid-template-columns:minmax(0,1fr);gap:40px}.cats,#queens{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#queens li:last-child{grid-column:1/-1;width:calc(50% - 10px);margin:auto}nav{gap:0 14px;font-size:15px}.steps li{grid-template-columns:80px 1fr}.steps span{grid-column:1/-1;text-align:start}.big{gap:12px}.big dd{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="gallery"><div class="view"><canvas id="scene" role="img" aria-label="A palace door opening onto a dark hall, where portraits of the cattery’s Ragdolls hang in gold frames above a polished floor"></canvas>
+<div class="intro-door"><div class="name"><p>CFA and WCF award-winning Ragdolls</p><h1>Chubby&amp;Cozy</h1></div>
+<button id="enter" type="button">Enter</button>
+<ul class="crest l"><li><b>WCF</b></li><li>World Champion</li><li>World Winner</li><li>Breed Winner</li></ul>
+<ul class="crest r"><li><b>CFA</b></li><li>National Winner</li><li>Breed Winner</li><li>Grand Champion</li></ul></div>
+<article class="note3 r" data-stop="2"><h2>Kozoro</h2><p class="reg">Orangeangels Kozoro of Chubby&amp;Cozy</p><ul><li>World Champion<span>WCF</span></li><li>World Winner<span>WCF, 10th Best Cat worldwide, 2024</span></li><li>Breed Winner<span>WCF, Best Ragdoll worldwide, 2024</span></li></ul></article>
+<article class="note3 l" data-stop="3"><h2>Yamil</h2><p class="reg">Dolly-Chiny Yamil of Chubby&amp;Cozy</p><ul><li>National Winner<span>CFA, 8th Best Cat, International Division</span></li><li>Breed Winner<span>CFA, International Division</span></li><li>Grand Champion<span>CFA</span></li></ul></article>
+<article class="note3 r" data-stop="5"><h2>Viola</h2><p class="reg">Daughter of CFA National Winner Yamil</p></article>
+<article class="note3 l" data-stop="6"><h2>Loml</h2><p class="reg">Short for Love Of My Life</p></article>
+<article class="note3 r" data-stop="7"><h2>Farica</h2><p class="reg">A soft white coat and round blue eyes</p></article>
+<div class="note3 end" data-stop="8"><h2>A home of champions</h2><p>See every title, or ask about a kitten.</p><a class="ghost" href="#titles">Our titles</a><a class="ghost" href="#enquire">Ask about a kitten</a></div>
+<div class="walk"><button id="next" type="button">Next</button><a href="#titles">Skip gallery</a></div>
+<header><div class="in"><a class="logo" href="#gallery">Chubby&amp;Cozy</a>
+<nav aria-label="Main"><a href="#titles">Titles</a><a href="#cats">Cats</a><a href="#shows">Shows</a><a href="#ragdolls">Ragdolls</a><a href="#enquire">Enquire</a></nav></div></header>
+</div></div>
+<main>
+
+<section class="band" id="titles"><div class="in"><div class="top"><h2>Winners on two world stages</h2><p class="intro">Our Ragdolls hold top titles in both the Cat Fanciers’ Association and the World Cat Federation.</p></div>
+<div class="hall"><div><h3>WCF</h3><p class="of">World Cat Federation, won by Kozoro</p><ul id="wcf"></ul></div><div><h3>CFA</h3><p class="of">Cat Fanciers’ Association, won by Yamil</p><ul id="cfa"></ul></div></div></div></section>
+
+<section class="band wine" id="cats"><div class="in"><div class="top"><h2>Meet the family</h2></div><div class="court"><section aria-labelledby="king"><h3 id="king">King</h3><ul class="cats" id="kings"></ul></section><section aria-labelledby="queen"><h3 id="queen">Queen</h3><ul class="cats" id="queens"></ul></section></div></div></section>
+
+<section class="band" id="shows"><div class="in"><div class="top"><h2>Kozoro’s champion summer</h2>
+<p>From 8 June to 15 September 2024, Orangeangels Kozoro of Chubby&amp;Cozy collected 14 title certificates at WCF international shows, climbing through five title levels.</p></div>
+<div class="show"><figure><img src="img/kozoro-show.jpg" alt="Kozoro sitting for a studio portrait" width="176" height="176"><figcaption>Kozoro, Ragdoll, RAG a 03 21</figcaption></figure>
+<div><ol class="steps" id="steps"></ol></div></div></div></section>
+
+<section class="band pink" id="ragdolls"><div class="in"><div class="top"><h2>Living with a Ragdoll</h2><p>A few things worth knowing before one takes over your sofa.</p></div>
+<div class="life">
+<div><h3>They grow for years</h3><p>Ragdolls are among the largest pedigree cats and can take up to about four years to fill out. Plan for a sturdy tree and a roomy litter box.</p></div>
+<div><h3>They follow you around</h3><p>Most are gentle, people-focused cats that want company. A home where someone is often around suits them best.</p></div>
+<div><h3>The coat needs a comb</h3><p>Their silky, semi-long coat tangles behind the legs and under the collar. Comb through it a couple of times a week, more when they shed.</p></div>
+<div><h3>They are happiest indoors</h3><p>Trusting cats do poorly near traffic. Keep them inside, with window perches, daily play and secure screens.</p></div>
+</div></div></section>
+
+<section class="band last" id="enquire"><div class="in"><div class="top"><h2>Ask about a kitten</h2><p>Tell us a little about your home and choose what you’d like to know. Your message writes itself as you go, ready to copy into an email to us.</p></div>
+<div class="ask"><form id="form">
+<label for="who">Your name<input id="who" autocomplete="name"></label>
+<label for="want">I’m interested in<select id="want"><option>a kitten as a family pet</option><option>a kitten to show</option><option>an adult cat</option><option>visiting the cattery</option></select></label>
+<label for="home">About your home<textarea id="home" rows="3" placeholder="Who lives there, other pets, how often you’re home"></textarea></label>
+<fieldset><legend>Please tell me about</legend><div id="qs"></div></fieldset></form>
+<div class="note"><h3>Your message</h3><p id="msg"></p><button class="btn" id="copy" type="button">Copy message</button><p id="status" role="status"></p><div id="contact"></div></div>
+</div></div></section>
+</main>
+<footer><div class="in"><span class="logo">Chubby&amp;Cozy</span><a href="mailto:chubbyncozy@gmail.com">chubbyncozy@gmail.com</a><a href="#gallery">Back to the door</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="gallery.js"></script>
+<script>
+{
+// Contact details: fill these in and they appear beside the enquiry form.
+const contact = [
+  // {label: 'Instagram', text: '@yourname', href: 'https://instagram.com/yourname'},
+  {label: 'Email', text: 'chubbyncozy@gmail.com', href: 'mailto:chubbyncozy@gmail.com?subject=Kitten%20enquiry'},
+];
+const kings = [
+  ['kozoro', 'Kozoro', 'Orangeangels Kozoro of Chubby&amp;Cozy. WCF World Champion, World Winner and Breed Winner.'],
+  ['yamil', 'Yamil', 'Dolly-Chiny Yamil of Chubby&amp;Cozy. CFA Grand Champion, National Winner and Breed Winner.'],
+];
+const queens = [
+  ['viola', 'Viola', 'Daughter of CFA National Winner Yamil.'],
+  ['loml', 'Loml', 'Short for Love Of My Life.'],
+  ['farica', 'Farica', 'A soft white coat and round blue eyes.'],
+];
+const wcf = [['World Champion', 'Backed by 14 show certificates in summer 2024'], ['World Winner', '10th Best Cat worldwide, 2024'], ['Breed Winner', 'Best Ragdoll worldwide, 2024']];
+const cfa = [['National Winner', '8th Best Cat and 24th Best Kitten, International Division'], ['Breed Winner', 'International Division (BWI)'], ['Grand Champion', 'Carried in his registered name as GC']];
+const petals = Array.from({length: 16}, (_, i) => `<circle cx="${40 + 27 * Math.cos(i * Math.PI / 8)}" cy="${34 + 27 * Math.sin(i * Math.PI / 8)}" r="7"/>`).join('');
+const rosette = c => `<svg viewBox="0 0 80 96" aria-hidden="true"><path d="M26 52 14 94l12-7 9 9 9-38ZM54 52l12 42-12-7-9 9-9-38Z" fill="${c}"/><path d="M36 58h8l2 34-6-6-6 6Z" fill="#f3c978"/><g fill="${c}">${petals}</g><circle cx="40" cy="34" r="25" fill="#fff3dc"/><circle cx="40" cy="34" r="20" fill="#f3c978"/><path d="M29 41V27l6 6 5-9 5 9 6-6v14Z" fill="#7a1a3f"/></svg>`;
+const steps = [['CAC', 3, '8 June to 6 July'], ['CACIB', 3, '7 to 13 July'], ['CAGCIB', 3, '14 July to 3 August'], ['CACE', 3, '4 August to 7 September'], ['GCACE', 2, '8 to 15 September']];
+const asks = ['Current and planned litters', 'The parents and their pedigrees', 'Health checks and DNA tests', 'Vaccinations and age at going home', 'Price and what it includes'];
+const $ = id => document.getElementById(id);
+const cards = list => list.map(([f, n, t]) => `<li><img src="img/${f}.jpg" alt="${n}, a Ragdoll" width="149" height="224"><h4>${n}</h4><p>${t}</p></li>`).join('');
+const hall = (list, c) => list.map(([t, d]) => `<li>${rosette(c)}<div><h4>${t}</h4><p>${d}</p></div></li>`).join('');
+$('wcf').innerHTML = hall(wcf, '#a3204a');
+$('cfa').innerHTML = hall(cfa, '#3b67c4');
+$('kings').innerHTML = cards(kings);
+$('queens').innerHTML = cards(queens);
+$('steps').innerHTML = steps.map(([n, c, d]) => `<li><b>${n}</b><div class="pips" role="img" aria-label="${c} certificates">${'<i></i>'.repeat(c)}</div><span>${d}</span></li>`).join('');
+$('qs').innerHTML = asks.map((q, i) => `<label class="ck" for="q${i}"><input type="checkbox" id="q${i}"${i < 3 ? ' checked' : ''}>${q}</label>`).join('');
+$('contact').innerHTML = contact.length ? contact.map(c => `<p>${c.label}: <a href="${c.href}">${c.text}</a></p>`).join('') : '<p>Our contact details are coming soon. Until then, copy your message and send it wherever you already chat with us.</p>';
+const write = () => {
+  const who = $('who').value.trim(), home = $('home').value.trim(), q = asks.filter((_, i) => $('q' + i).checked);
+  $('msg').textContent = `Hello Chubby&Cozy,\n\n${who ? `My name is ${who}. ` : ''}I’m interested in ${$('want').value}.` + (home ? `\n\nAbout my home: ${home}` : '') + (q.length ? `\n\nPlease tell me about:\n${q.map(x => '• ' + x).join('\n')}` : '') + '\n\nThank you!';
+  $('status').textContent = '';
+};
+$('form').addEventListener('input', write);
+$('form').addEventListener('change', write);
+$('form').addEventListener('submit', e => e.preventDefault());
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('msg').textContent); $('status').textContent = 'Copied. Paste it into an email to chubbyncozy@gmail.com.'; }
+  catch { getSelection().selectAllChildren($('msg')); $('status').textContent = 'Message selected. Press copy on your device.'; }
+});
+write();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
